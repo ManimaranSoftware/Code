@@ -48,7 +48,8 @@ public class TwoSum
             {
                 Console.WriteLine($"{dictionary[complement]} -> {i}");
             }
-            dictionary.Add(nums[i],i);
+            // dictionary.Add(nums[i],i); // - this will create exception on duplicates
+            dictionary[nums[i]] = i;  // this will overwrite on duplicates
         }
     }
 }
