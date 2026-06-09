@@ -18,3 +18,37 @@ public class TwoSum
         }
     }
 }
+
+//optimal solution
+
+// Input: nums = [2,7,11,15], target = 9 
+// Output: [0,1]
+
+//2  0
+//7  1
+//11 2
+//25 3
+
+using System;
+using System.Collections.Generic;
+public class TwoSum
+{
+    public static void Main(string[] args)
+    {
+        int[] nums = {2,7,11,15};
+        int target = 9;
+        
+        Dictionary<int, int> dictionary = new();
+        int complement;
+        
+        for(int i=0; i<nums.Length ; i++)
+        {
+            complement = target - nums[i];
+            if(dictionary.ContainsKey(complement))
+            {
+                Console.WriteLine($"{dictionary[complement]} -> {i}");
+            }
+            dictionary.Add(nums[i],i);
+        }
+    }
+}
