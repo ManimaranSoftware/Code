@@ -19,3 +19,28 @@ public static void Main(string[] args)
     }
 }
 }
+
+//optimal solution
+// Input: [1,2,3,1]
+// Output: true
+
+using System;
+using System.Collections.Generic;
+public class DuplicateCheck
+{
+    public static void Main(string[] args)
+    {
+        int[] input = {1,2,3,1};
+        
+        HashSet<int> hs = new();
+        
+        foreach(var item in input)
+        {
+            if(hs.Contains(item))
+            {
+                Console.WriteLine("Duplicate Found");
+            }
+            hs.Add(item);
+        }
+    }
+}
